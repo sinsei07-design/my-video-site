@@ -307,8 +307,9 @@
       openDmmSearch(keyword);
     }
     function openDmmSearch(keyword) {
-      var url = "https://www.dmm.co.jp/search/=/searchstr=" + encodeURIComponent(keyword) + "/";
-      window.open(url, "_blank");
+      var searchUrl = "https://www.dmm.co.jp/search/=/searchstr=" + encodeURIComponent(keyword) + "/";
+      var afUrl = "https://al.dmm.com/?lurl=" + encodeURIComponent(searchUrl) + "&af_id=haruha7-003&ch=search_link&ch_id=link";
+      window.open(afUrl, "_blank");
     }
   </script>
 
