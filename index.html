@@ -36,6 +36,64 @@
       margin-bottom: 24px;
       font-size: 14px;
     }
+    /* 🔥 今夜のピックアップ */
+    .pickup-area {
+      background: linear-gradient(160deg, rgba(255,255,255,0.97) 0%, rgba(255,241,247,0.97) 100%);
+      border: 1px solid #f9c6d8;
+      border-radius: 16px;
+      padding: 18px 14px 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.16);
+    }
+    .pickup-title {
+      font-size: 18px;
+      color: #7a3b57;
+      margin: 0 0 4px 0;
+    }
+    .pickup-note {
+      font-size: 12px;
+      color: #a0607c;
+      margin: 0 0 14px 0;
+    }
+    .pickup-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .pickup-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 72px;
+      padding: 14px 8px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: bold;
+      line-height: 1.25;
+      text-decoration: none;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.14);
+      transition: transform 0.15s ease, filter 0.15s ease;
+      -webkit-tap-highlight-color: rgba(255,255,255,0.3);
+    }
+    .pickup-emoji {
+      font-size: 20px;
+      line-height: 1;
+    }
+    .pickup-btn:hover,
+    .pickup-btn:focus,
+    .pickup-btn:active {
+      filter: brightness(1.07);
+      transform: translateY(-1px);
+      text-decoration: none;
+    }
+    .pickup-btn--maid { background: linear-gradient(140deg, #f472a0 0%, #d92e73 100%); }
+    .pickup-btn--wafuku { background: linear-gradient(140deg, #c76b9a 0%, #943666 100%); }
+    .pickup-btn--rank { background: linear-gradient(140deg, #d9a02c 0%, #ab700c 100%); }
+    .pickup-btn--sale { background: linear-gradient(140deg, #ef6f5e 0%, #c93f31 100%); }
     .search-area {
       background-color: rgba(255, 255, 255, 0.92);
       border-radius: 12px;
@@ -69,17 +127,21 @@
       margin-top: 20px;
     }
     .tag-button {
+      display: inline-block;
       background-color: #fff0f4;
       color: #b5497a;
       border: 1px solid #f5d0dd;
       border-radius: 20px;
-      padding: 8px 14px;
+      padding: 9px 15px;
       margin: 4px;
       cursor: pointer;
       font-size: 13px;
+      text-decoration: none;
+      font-weight: normal;
     }
     .tag-button:hover {
       background-color: #ffe0eb;
+      text-decoration: none;
     }
     .popular-area {
       background-color: rgba(255, 255, 255, 0.92);
@@ -101,19 +163,24 @@
       margin: 0;
     }
     .popular-list li {
-      padding: 10px 8px;
       border-bottom: 1px solid #f5e2e8;
-      cursor: pointer;
       font-size: 14px;
       color: #444444;
-      display: flex;
-      align-items: center;
     }
     .popular-list li:last-child {
       border-bottom: none;
     }
-    .popular-list li:hover {
+    .popular-list li a {
+      display: flex;
+      align-items: center;
+      padding: 12px 8px;
+      color: #444444;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .popular-list li a:hover {
       background-color: #fff0f4;
+      text-decoration: none;
     }
     .rank-num {
       display: inline-block;
@@ -202,6 +269,17 @@
         margin-left: 0;
         margin-top: 8px;
       }
+      .pickup-title {
+        font-size: 16px;
+      }
+      .pickup-grid {
+        gap: 8px;
+      }
+      .pickup-btn {
+        min-height: 68px;
+        padding: 12px 6px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
@@ -253,28 +331,39 @@
     <h1>JP Vault Video</h1>
     <p class="subtitle">お探しの動画を、かんたん検索</p>
 
+    <div class="pickup-area">
+      <h2 class="pickup-title">🔥 今夜のピックアップ</h2>
+      <p class="pickup-note">無料サンプルあり・スマホ対応</p>
+      <div class="pickup-grid">
+        <a class="pickup-btn pickup-btn--maid" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2583%25A1%25E3%2582%25A4%25E3%2583%2589%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="pickup-emoji">🎀</span><span>メイド特集</span></a>
+        <a class="pickup-btn pickup-btn--wafuku" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E5%2592%258C%25E6%259C%258D%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="pickup-emoji">♨️</span><span>和服・浴衣</span></a>
+        <a class="pickup-btn pickup-btn--rank" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2583%25A9%25E3%2583%25B3%25E3%2582%25AD%25E3%2583%25B3%25E3%2582%25B0%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="pickup-emoji">👑</span><span>人気ランキング</span></a>
+        <a class="pickup-btn pickup-btn--sale" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2582%25BB%25E3%2583%25BC%25E3%2583%25AB%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="pickup-emoji">🏷️</span><span>セール・割引作品</span></a>
+      </div>
+    </div>
+
     <div class="search-area">
       <input type="text" id="searchBox" placeholder="キーワードを入力">
       <button onclick="doSearch()">検索</button>
 
       <div class="tags">
-        <button class="tag-button" onclick="quickSearch('ランキング')">ランキング</button>
-        <button class="tag-button" onclick="quickSearch('新作')">新作</button>
-        <button class="tag-button" onclick="quickSearch('人気')">人気</button>
-        <button class="tag-button" onclick="quickSearch('素人')">素人</button>
-        <button class="tag-button" onclick="quickSearch('高画質')">高画質</button>
-        <button class="tag-button" onclick="quickSearch('おすすめ')">おすすめ</button>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2583%25A9%25E3%2583%25B3%25E3%2582%25AD%25E3%2583%25B3%25E3%2582%25B0%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">ランキング</a>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E6%2596%25B0%25E4%25BD%259C%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">新作</a>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E4%25BA%25BA%25E6%25B0%2597%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">人気</a>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E7%25B4%25A0%25E4%25BA%25BA%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">素人</a>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E9%25AB%2598%25E7%2594%25BB%25E8%25B3%25AA%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">高画質</a>
+        <a class="tag-button" href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2581%258A%25E3%2581%2599%25E3%2581%2599%25E3%2582%2581%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer">おすすめ</a>
       </div>
     </div>
 
     <div class="popular-area">
       <h2>人気検索ワード</h2>
       <ul class="popular-list">
-        <li onclick="quickSearch('コスプレ')"><span class="rank-num">1</span>コスプレ</li>
-        <li onclick="quickSearch('制服')"><span class="rank-num">2</span>制服</li>
-        <li onclick="quickSearch('和服')"><span class="rank-num">3</span>和服</li>
-        <li onclick="quickSearch('メイド')"><span class="rank-num">4</span>メイド</li>
-        <li onclick="quickSearch('巫女')"><span class="rank-num">5</span>巫女</li>
+        <li><a href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2582%25B3%25E3%2582%25B9%25E3%2583%2597%25E3%2583%25AC%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="rank-num">1</span>コスプレ</a></li>
+        <li><a href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E5%2588%25B6%25E6%259C%258D%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="rank-num">2</span>制服</a></li>
+        <li><a href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E5%2592%258C%25E6%259C%258D%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="rank-num">3</span>和服</a></li>
+        <li><a href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E3%2583%25A1%25E3%2582%25A4%25E3%2583%2589%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="rank-num">4</span>メイド</a></li>
+        <li><a href="https://al.dmm.com/?lurl=https%3A%2F%2Fwww.dmm.co.jp%2Fsearch%2F%3D%2Fsearchstr%3D%25E5%25B7%25AB%25E5%25A5%25B3%2F&amp;af_id=haruha7-003&amp;ch=search_link&amp;ch_id=link" target="_blank" rel="noopener noreferrer"><span class="rank-num">5</span>巫女</a></li>
       </ul>
     </div>
 
@@ -296,8 +385,12 @@
   </div>
 
   <script>
+    function buildDmmAfUrl(keyword) {
+      var searchUrl = "https://www.dmm.co.jp/search/=/searchstr=" + encodeURIComponent(keyword) + "/";
+      return "https://al.dmm.com/?lurl=" + encodeURIComponent(searchUrl) + "&af_id=haruha7-003&ch=search_link&ch_id=link";
+    }
     function doSearch() {
-      var keyword = document.getElementById("searchBox").value;
+      var keyword = document.getElementById("searchBox").value.trim();
       if (keyword === "") {
         alert("検索ワードを入力してください");
         return;
@@ -308,10 +401,36 @@
       openDmmSearch(keyword);
     }
     function openDmmSearch(keyword) {
-      var searchUrl = "https://www.dmm.co.jp/search/=/searchstr=" + encodeURIComponent(keyword) + "/";
-      var afUrl = "https://al.dmm.com/?lurl=" + encodeURIComponent(searchUrl) + "&af_id=haruha7-003&ch=search_link&ch_id=link";
-      window.open(afUrl, "_blank");
+      var afUrl = buildDmmAfUrl(keyword);
+      var win = null;
+      try {
+        win = window.open(afUrl, "_blank");
+      } catch (e) {
+        win = null;
+      }
+      // Xアプリ内ブラウザ等でポップアップがブロックされた場合は同じタブで開く
+      if (!win || win.closed || typeof win.closed === "undefined") {
+        window.location.href = afUrl;
+        return;
+      }
+      try {
+        win.opener = null;
+      } catch (e) {
+        /* 参照だけなので失敗しても問題ない */
+      }
     }
+    document.addEventListener("DOMContentLoaded", function () {
+      var box = document.getElementById("searchBox");
+      if (!box) {
+        return;
+      }
+      box.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.keyCode === 13) {
+          event.preventDefault();
+          doSearch();
+        }
+      });
+    });
   </script>
 
 </body>
