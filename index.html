@@ -80,7 +80,7 @@
       -webkit-tap-highlight-color: rgba(255,255,255,0.3);
     }
     .pickup-emoji {
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1;
     }
     .pickup-btn:hover,
@@ -402,13 +402,19 @@
     }
     function openDmmSearch(keyword) {
       var afUrl = buildDmmAfUrl(keyword);
+      // X・LINE等のアプリ内ブラウザはポップアップが無言でブロックされることがあるため、同じタブで開く
+      var ua = navigator.userAgent || "";
+      if (/Twitter|Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(ua)) {
+        window.location.href = afUrl;
+        return;
+      }
       var win = null;
       try {
         win = window.open(afUrl, "_blank");
       } catch (e) {
         win = null;
       }
-      // Xアプリ内ブラウザ等でポップアップがブロックされた場合は同じタブで開く
+      // ポップアップがブロックされた場合は同じタブで開く
       if (!win || win.closed || typeof win.closed === "undefined") {
         window.location.href = afUrl;
         return;
